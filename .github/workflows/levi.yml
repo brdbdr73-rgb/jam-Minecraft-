@@ -1,4 +1,4 @@
-name: build-levi
+name: build-cb
 on: [push, workflow_dispatch]
 jobs:
   build:
@@ -7,15 +7,15 @@ jobs:
       - uses: actions/checkout@v4
       - run: unzip -o '*.zip'
       - name: Compile
-        working-directory: uch-levi
+        working-directory: cb-coordinates
         run: |
           cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake" -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-24 -DCMAKE_BUILD_TYPE=Release
-          cmake --build build --target universalclockhud -j
+          cmake --build build --target cbcoordinates -j
           mkdir out
           cp manifest.json icon.png LICENSE THIRD_PARTY.md out/
-          cp "$(find build -name libuniversalclockhud.so)" out/
-          cd out && zip -r ../universalclockhud.levipack .
+          cp "$(find build -name libcbcoordinates.so)" out/
+          cd out && zip -r ../cb-coordinates.levipack .
       - uses: actions/upload-artifact@v4
         with:
-          name: hasil-mod
-          path: uch-levi/universalclockhud.levipack
+          name: cb-coordinates
+          path: cb-coordinates/cb-coordinates.levipack
